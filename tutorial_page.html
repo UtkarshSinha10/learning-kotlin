@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kotlin Tutorial - Code + Output</title>
+  <style>
+    :root{--bg:#0f1720;--card:#0b1220;--muted:#94a3b8;--accent:#7dd3fc;--success:#34d399}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; background:linear-gradient(180deg,#071028 0%, #0b1220 100%);color:#e6eef8}
+    .container{max-width:1100px;margin:32px auto;padding:20px}
+    .header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    h1{margin:0;font-size:1.4rem}
+    .meta{color:var(--muted);font-size:0.9rem}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
+    @media(min-width:900px){.grid{grid-template-columns:1fr 520px}}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));box-shadow:0 1px 0 rgba(255,255,255,0.02),0 10px 30px rgba(2,6,23,0.6);border-radius:12px;padding:16px}
+    .card pre{margin:0;overflow:auto;max-height:72vh;padding:12px;border-radius:8px;background:rgba(2,6,23,0.4);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Roboto Mono,monospace;font-size:13px}
+    .controls{display:flex;gap:8px;flex-wrap:wrap}
+    button{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--accent);padding:8px 10px;border-radius:8px;cursor:pointer}
+    button.secondary{color:var(--muted)}
+    .label{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(125,211,252,0.06);color:var(--accent);font-weight:600}
+    .output{white-space:pre-wrap;color:#dbeafe;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.025));padding:12px;border-radius:8px;max-height:72vh;overflow:auto}
+    .small{font-size:0.85rem;color:var(--muted)}
+    .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+    .filemeta{font-family:Inter,system-ui;color:var(--muted);font-size:0.85rem}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>Kotlin Tutorial — Code & Output</h1>
+        <div class="meta">Source: <span class="filemeta">tutorial.kt</span> • Output captured from a run of <span class="filemeta">tutorial.jar</span></div>
+      </div>
+      <div class="controls">
+        <button id="copyCode">Copy code</button>
+        <button id="copyOutput" class="secondary">Copy output</button>
+        <button id="toggleTheme" class="secondary">Toggle light</button>
+      </div>
+    </div>
+
+    <div class="grid">
+  <div class="card">
+    <div class="row" style="margin-bottom:8px;"><div class="label">Source</div><div class="small">tutorial.kt</div></div>
+    <pre id="codeBlock">// Kotlin Tutorial: beginner -> advanced
+// Run this file with kotlinc and kotlin, or include in a Gradle project.
+// This file is organized into sections. Read comments for guidance.
+
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
+// Note: kotlinx.coroutines import removed so this file can compile without external dependencies.
+// If you add kotlinx.coroutines to the classpath (see README_COROUTINES.md), you can use the
+// original coroutine-based example. For now we provide a small threaded fallback.
+
+// -----------------------------
+// Contract / small checklist (inputs/outputs) used in examples
+// - Most example functions print to stdout to demonstrate behavior.
+// - Data shapes: simple primitives, data classes, collections.
+// - Error modes: examples show exceptions and safe handling.
+// -----------------------------
+
+// -----------------------------
+// Definitions: compact glossary of terms learners should know
+// Placed near the top so terms are defined before they are used below.
+// -----------------------------
+fun definitionsExample() {
+	println("-- Definitions (glossary) --")
+	val defs = linkedMapOf(
+		"Kotlin" to "A modern JVM language from JetBrains; concise, safe, and interoperable with Java.",
+		"JVM" to "Java Virtual Machine - runtime that executes bytecode on many platforms.",
+		"JDK / JRE" to "JDK = Java Development Kit (compiler/tools); JRE = Java Runtime Environment (runtime).",
+		"kotlinc" to "Kotlin compiler — compiles .kt files to JVM bytecode or other targets.",
+		"Standard Library" to "Kotlin's stdlib: collection utilities, I/O helpers, common types and extensions.",
+		"Null-safety" to "Kotlin's type system distinguishes nullable (T?) and non-null (T) to reduce NPEs.",
+		"Elvis operator (?:)" to "Provides a default value when an expression is null (a ?: b).",
+		"Smart cast" to "Compiler automatically casts a variable after a successful type check.",
+		"Lambda" to "Anonymous function expression used as a value, e.g. { x -> x * 2 }.",
+		"Higher-order function" to "A function that takes or returns other functions.",
+		"Extension function" to "Add new functions to existing types without inheriting or copying.",
+		"Data class" to "Concise class for holding data; auto-generates equals, hashCode, toString, and copy().",
+		"Sealed class" to "Restricted class hierarchy - useful for finite ADTs like Result or events.",
+		"Coroutine" to "Lightweight concurrency primitive (kotlinx.coroutines) for structured async code.",
+		"Companion object" to "A singleton-like object inside a class for factory methods and static-like members.",
+		"object (declaration)" to "Defines a singleton instance (good for single global state or utilities).",
+		"Reified" to "Allows access to actual type arguments at runtime for inline generic functions.",
+		"DSL" to "Domain Specific Language; Kotlin supports concise DSLs via lambdas with receiver."
+	)
+
+	for ((k, v) in defs) println("$k: $v")
+	println()
+}
+
+// ...truncated in-page for readability; full file is in the project folder
+</pre>
+  </div>
+
+  <div class="card">
+    <div class="row" style="margin-bottom:8px;"><div class="label">Program Output</div><div class="small">Captured stdout</div></div>
+    <div id="outputBlock" class="output">Kotlin tutorial runner starting...
+-- Definitions (glossary) --
+Kotlin: A modern JVM language from JetBrains; concise, safe, and interoperable with Java.
+JVM: Java Virtual Machine - runtime that executes bytecode on many platforms.
+JDK / JRE: JDK = Java Development Kit (compiler/tools); JRE = Java Runtime Environment (runtime).
+kotlinc: Kotlin compiler ù compiles .kt files to JVM bytecode or other targets.
+Standard Library: Kotlin's stdlib: collection utilities, I/O helpers, common types and extensions.
+Null-safety: Kotlin's type system distinguishes nullable (T?) and non-null (T) to reduce NPEs.
+Elvis operator (?:): Provides a default value when an expression is null (a ?: b).
+Smart cast: Compiler automatically casts a variable after a successful type check.
+Lambda: Anonymous function expression used as a value, e.g. { x -> x * 2 }.
+Higher-order function: A function that takes or returns other functions.
+Extension function: Add new functions to existing types without inheriting or copying.
+Data class: Concise class for holding data; auto-generates equals, hashCode, toString, and copy().
+Sealed class: Restricted class hierarchy - useful for finite ADTs like Result or events.
+Coroutine: Lightweight concurrency primitive (kotlinx.coroutines) for structured async code.
+Companion object: A singleton-like object inside a class for factory methods and static-like members.
+object (declaration): Defines a singleton instance (good for single global state or utilities).
+Reified: Allows access to actual type arguments at runtime for inline generic functions.
+DSL: Domain Specific Language; Kotlin supports concise DSLs via lambdas with receiver.
+
+-- Basics --
+mutable=10, immutable=Hello Kotlin
+inferred=3.14, maybe length=null
+x is between 1 and 10
+012
+when result: small
+-- Functions & Lambdas --
+sum=5
+Hello, Guest!
+Hello, Sam?
+-- Collections --
+evens squared: [4, 16]
+[a, b, c]
+-- Data classes --
+name=Alice, age=30
+-- OOP --
+Rex: Woof!
+Driving Kotlin-1
+-- Null safety (intermediate) --
+maybe length=-1
+Caught expected exception from !! -> NullPointerException
+-- Extensions & Generics (intermediate) --
+hello@example.com isEmail=true
+stack pop=20
+123 is Int? = true
+-- Error handling --
+error=Division by zero
+-- Thread async example --
+Task 1 done on pool-1-thread-1
+Task 2 done on pool-1-thread-2
+Task 3 done on pool-1-thread-3
+Task 4 done on pool-1-thread-1
+Task 5 done on pool-1-thread-2
+-- Design Patterns (categorized) --
+Singleton: KotlinTutorial
+Factory-> Product A
+Builder-> house doors=3
+Prototype(copy)-> cfg=http://, cfg2=https://
+OLD: hi via adapter
+[email header]
+Send: hello decorated
+saved myobj
+Strategy-> sorted=[1, 3, 4, 5]
+Observer-> an event
+Run Command
+State before=ON
+State after=OFF
+Working
+-- Advanced topics --
+UserId example: 42
+DSL render: <p>Hello</p><p>World</p>
+Reflection: class name of Person -> Person
+Advanced concurrency notes: prefer coroutines (kotlinx.coroutines) for cooperative async, use Executors for interop with Java threads.
+-- Sequential programming --
+processed result: 12
+Done. See README.md for coroutine setup and more notes.
+</div>
+  </div>
+    </div>
+
+    <div style="margin-top:16px;text-align:center;color:var(--muted);font-size:0.9rem">Open this file in a browser. Use the copy buttons to copy code or output. To re-run the program, rebuild with kotlinc as shown in README_COROUTINES.md.</div>
+  </div>
+
+  <script>
+    // Fetch the source and output files and insert into the page.
+    async function loadFiles(){
+      const codeResp = await fetch('tutorial.kt');
+      const outResp = await fetch('tutorial_output.txt');
+      const codeText = await codeResp.text();
+      const outText = await outResp.text();
+      document.getElementById('codeBlock').textContent = codeText;
+      document.getElementById('outputBlock').textContent = outText;
+    }
+    loadFiles();
+
+    document.getElementById('copyCode').addEventListener('click', async ()=>{
+      const t = document.getElementById('codeBlock').textContent;
+      await navigator.clipboard.writeText(t);
+      alert('Code copied to clipboard');
+    });
+    document.getElementById('copyOutput').addEventListener('click', async ()=>{
+      const t = document.getElementById('outputBlock').textContent;
+      await navigator.clipboard.writeText(t);
+      alert('Output copied to clipboard');
+    });
+
+    // Simple theme toggle (light/dark)
+    let light=false;
+    document.getElementById('toggleTheme').addEventListener('click', ()=>{
+      light = !light;
+      if(light){
+        document.documentElement.style.setProperty('--bg','#f8fafc');
+        document.documentElement.style.setProperty('--card','#ffffff');
+        document.documentElement.style.setProperty('--muted','#475569');
+        document.documentElement.style.setProperty('--accent','#0ea5e9');
+        document.body.style.color='#0b1220';
+      } else {
+        document.documentElement.style.setProperty('--bg','#0f1720');
+        document.documentElement.style.setProperty('--card','#0b1220');
+        document.documentElement.style.setProperty('--muted','#94a3b8');
+        document.documentElement.style.setProperty('--accent','#7dd3fc');
+        document.body.style.color='#e6eef8';
+      }
+    });
+  </script>
+</body>
+</html>
